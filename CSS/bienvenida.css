@@ -1,0 +1,125 @@
+/* === ESTILO GENERAL === */
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(135deg, #eafaf1, #e3f2fd);
+  color: #333;
+  text-align: center;
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+}
+
+/* === NAVBAR === */
+.navbar {
+  background: rgba(255, 255, 255, 0.8);
+  backdrop-filter: blur(10px);
+  padding: 12px 0;
+  display: flex;
+  justify-content: center;
+  gap: 40px;
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+}
+
+.navbar a {
+  color: #2e7d32;
+  text-decoration: none;
+  font-weight: 600;
+  transition: color 0.3s, transform 0.2s;
+}
+
+.navbar a:hover {
+  color: #43a047;
+  transform: scale(1.1);
+}
+
+/* === SECCIÓN PRINCIPAL === */
+main.bienvenida {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+}
+
+main.bienvenida h1 {
+  font-size: 2.5em;
+  color: #2e7d32;
+  margin-bottom: 10px;
+  animation: fadeInDown 1.2s ease;
+}
+
+main.bienvenida p {
+  font-size: 1.2em;
+  color: #444;
+  margin-bottom: 40px;
+  animation: fadeIn 2s ease;
+}
+
+/* === MENÚ DE OPCIONES === */
+.menu {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+  width: 100%;
+  max-width: 360px;
+}
+
+.menu a {
+  background: linear-gradient(90deg, #a8e6cf, #dcedc1);
+  color: #2e7d32;
+  text-decoration: none;
+  font-weight: 600;
+  padding: 15px;
+  border-radius: 14px;
+  font-size: 1.1em;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+  transition: all 0.3s ease;
+}
+
+.menu a:hover {
+  background: linear-gradient(90deg, #81c784, #aed581);
+  transform: translateY(-4px);
+  box-shadow: 0 8px 16px rgba(0,0,0,0.2);
+}
+
+/* === PIE DE PÁGINA === */
+footer {
+  background: #2e7d32;
+  color: #fff;
+  padding: 20px;
+  font-size: 0.9em;
+  line-height: 1.6;
+  box-shadow: 0 -3px 12px rgba(0, 0, 0, 0.2);
+}
+
+/* === ANIMACIONES SUAVES === */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes fadeInDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+/* === RESPONSIVE (Celulares) === */
+@media (max-width: 600px) {
+  .navbar {
+    flex-direction: column;
+    gap: 10px;
+  }
+
+  main.bienvenida h1 {
+    font-size: 2em;
+  }
+
+  .menu a {
+    font-size: 1em;
+  }
+}

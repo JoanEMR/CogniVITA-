@@ -1,0 +1,84 @@
+*Emociones*
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CogniVITA+ — Manejo de emociones</title>
+    <!-- enlace a tu CSS global -->
+    <link rel="stylesheet" href="./CSS/emoc_act.css">
+    <!-- enlazamos el JS global (contiene la lógica de emociones y actividades) -->
+    <script src="./JS/emociones.js" defer></script>
+</head>
+<body>
+    <!-- NAVBAR (idéntica en todas las páginas) -->
+    <nav class="navbar">
+    <div class="nav-left">
+        <a href="bienvenida.html"><img src="./IMG/logo_cognitiva.png" class="logo-nav" alt="logo"></a>
+        
+    </div>
+    <div class="nav-links">
+        <a href="bienvenida.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+    </div>
+    </nav>
+
+    <!-- CONTENIDO PRINCIPAL -->
+    <main class="emociones-container">
+    <!-- Título -->
+    <h2>¿Cómo te sientes hoy?</h2>
+    <p>Selecciona todas las sensaciones que aplican — te daremos un mensaje de apoyo y un consejo.</p>
+
+    <!-- GRILLA DE EMOCIONES: cada botón tiene data-emocion clave -->
+    <div class="emociones-grid">
+        <!-- Fila 1 -->
+        <button class="emot" data-emocion="cansancio">😴 Cansancio</button>
+        <button class="emot" data-emocion="estres">⚡ Estrés</button>
+        <button class="emot" data-emocion="alegria">😊 Alegría</button>
+        <button class="emot" data-emocion="energia">🔋 Energía</button>
+
+        <!-- Fila 2 -->
+        <button class="emot" data-emocion="fuerza">💪 Fuerza</button>
+        <button class="emot" data-emocion="vitalidad">🌿 Vitalidad</button>
+        <button class="emot" data-emocion="ansiedad">😰 Ansiedad</button>
+        <button class="emot" data-emocion="dolor">🤕 Dolor corporal</button>
+
+        <!-- Fila 3 -->
+        <button class="emot" data-emocion="falta_de">😩 Falta de... (motivación/energía)</button>
+        <button class="emot" data-emocion="optimismo">🌟 Optimismo</button>
+        <button class="emot" data-emocion="motivacion">🔥 Motivación</button>
+        <button class="emot" data-emocion="claridad">🧘 Claridad mental</button>
+
+        <!-- Fila 4 -->
+        <button class="emot" data-emocion="inspiracion">💡 Inspiración</button>
+        <button class="emot" data-emocion="melancolia">🌧️ Melancolía</button>
+        <button class="emot" data-emocion="tristeza">😢 Tristeza</button>
+        <button class="emot" data-emocion="calma">☁️ Calma</button>
+    </div>
+
+    <!-- Campo para comentario opcional del usuario -->
+    <textarea id="comentarioEmocion" placeholder="¿Quieres añadir un comentario sobre cómo te sientes? (opcional)"></textarea>
+
+    <!-- Botón para registrar la selección actual -->
+    <div class="emot-actions">
+        <button id="registrarEmocionesBtn" class="btn-registrar">Registrar mi estado</button>
+        <button id="borrarSeleccionBtn" class="btn-limpiar">Limpiar selección</button>
+    </div>
+
+    <!-- Caja donde aparece el mensaje aleatorio y el consejo -->
+    <div id="consejoBox" class="consejo"></div>
+
+    <!-- Historial corto: últimas 5 emociones registradas -->
+    <div class="historial">
+        <h4>Tus últimos registros</h4>
+        <ul id="historialList"></ul>
+    </div>
+
+    </main>
+
+    <footer id="contacto">
+    <p>📧 estefania.mol.ruiz@gmail.com | © 2025 CogniVITA+</p>
+    </footer>
+</body>
+</html>

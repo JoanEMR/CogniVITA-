@@ -1,0 +1,294 @@
+Para emociones y actividades 
+/* ======== ESTILO GENERAL ======== */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    margin: 0;
+    padding: 0;
+    background: linear-gradient(180deg, #e9fdf3 0%, #f8ffff 100%);
+    color: #2c3e50;
+    text-align: center;
+    min-height: 100vh;
+}
+
+/* ======== NAVBAR ======== */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: rgba(255, 255, 255, 0.8);
+    backdrop-filter: blur(8px);
+    padding: 12px 40px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+    position: fixed;
+    top: 0;
+    width: 100%;
+    z-index: 1000;
+}
+
+.nav-left {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.logo-nav {
+    width: 98px;
+    height: 38px;
+}
+
+.titulo {
+    font-weight: 700;
+    font-size: 1.2rem;
+    color: #2d9c72;
+}
+
+.nav-links a {
+    text-decoration: none;
+    margin: 0 12px;
+    color: #2c3e50;
+    font-weight: 500;
+    transition: color 0.2s;
+}
+
+.nav-links a:hover {
+    color: #2d9c72;
+}
+
+/* ======== CONTENEDOR PRINCIPAL ======== */
+.emociones-container {
+    margin: 130px auto 60px auto;
+    padding: 24px;
+    width: 90%;
+    max-width: 900px;
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 20px;
+    box-shadow: 0 8px 30px rgba(0, 0, 0, 0.08);
+    backdrop-filter: blur(6px);
+    transition: all 0.3s ease;
+}
+
+.emociones-container h2 {
+    color: #2d9c72;
+    font-size: 1.8rem;
+    margin-bottom: 8px;
+}
+
+.emociones-container p {
+    color: #4a4a4a;
+    font-size: 1rem;
+    margin-bottom: 25px;
+}
+
+/* ======== EMOCIONES ======== */
+.emociones-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 20px;
+}
+
+.emot {
+    background: linear-gradient(145deg, #ffffff 0%, #f2fdf7 100%);
+    border: 2px solid #e0f4ea;
+    color: #2c3e50;
+    padding: 14px;
+    border-radius: 14px;
+    font-weight: 600;
+    font-size: 1rem;
+    cursor: pointer;
+    transition: all 0.25s ease-in-out;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.emot:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(45, 156, 114, 0.2);
+}
+
+.emot.selected {
+    background: linear-gradient(145deg, #98f5c5, #4cd37a);
+    color: white;
+    border-color: #3ca56e;
+    transform: scale(1.05);
+    box-shadow: 0 10px 30px rgba(45, 156, 114, 0.35);
+}
+
+/* ======== COMENTARIO ======== */
+#comentarioEmocion {
+    width: 92%;
+    max-width: 760px;
+    height: 90px;
+    margin-top: 20px;
+    padding: 12px;
+    border-radius: 10px;
+    border: 1px solid #cde8dc;
+    background: #ffffff;
+    font-size: 0.95rem;
+    resize: vertical;
+    transition: all 0.2s ease-in-out;
+    color: #333;
+}
+
+#comentarioEmocion:focus {
+    outline: none;
+    border-color: #3ca56e;
+    box-shadow: 0 0 6px rgba(60, 165, 110, 0.4);
+}
+
+/* ======== BOTONES ======== */
+.emot-actions {
+    display: flex;
+    gap: 16px;
+    justify-content: center;
+    flex-wrap: wrap;
+    margin-top: 25px;
+}
+
+.btn-registrar {
+    background: #4cd37a;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-registrar:hover {
+    background: #3ca56e;
+    transform: scale(1.05);
+}
+
+.btn-limpiar {
+    background: #ff7b7b;
+    color: white;
+    padding: 12px 22px;
+    border-radius: 10px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-limpiar:hover {
+    background: #e05959;
+    transform: scale(1.05);
+}
+
+/* ======== CONSEJO BOX ======== */
+.consejo {
+    margin: 24px auto;
+    max-width: 800px;
+    padding: 18px;
+}
+
+.consejo-card {
+    background: linear-gradient(180deg, #eafef3 0%, #f9fff9 100%);
+    padding: 18px;
+    border-radius: 12px;
+    text-align: left;
+    color: #2c3e50;
+    border-left: 5px solid #4cd37a;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.05);
+}
+
+.consejo-card h3 {
+    margin-bottom: 10px;
+    color: #2d9c72;
+    font-size: 1.2rem;
+}
+
+.user-comment {
+    margin-top: 12px;
+    font-style: italic;
+    color: #607d8b;
+}
+
+/* ======== HISTORIAL ======== */
+.historial {
+    margin-top: 30px;
+}
+
+.historial h4 {
+    color: #2d9c72;
+    font-weight: 600;
+}
+
+.historial ul {
+    list-style: none;
+    padding: 0;
+    margin: 12px auto;
+    max-width: 760px;
+    text-align: left;
+}
+
+.historial li {
+    background: #f6fffa;
+    padding: 10px 12px;
+    margin-bottom: 6px;
+    border-radius: 8px;
+    border-left: 4px solid #4cd37a;
+    font-size: 0.95rem;
+    color: #2c3e50;
+}
+
+/* ======== FOOTER ======== */
+footer {
+    margin-top: 60px;
+    padding: 18px 0;
+    background: #f1fdf5;
+    color: #4a4a4a;
+    font-size: 0.9rem;
+    border-top: 1px solid #d9efe2;
+}
+
+
+
+
+/* --- ACTIVIDADES --- */
+.actividades-intro { margin-top: 110px; padding: 8px 18px; max-width:920px; margin-left:auto; margin-right:auto; text-align:center; }
+.actividades-grid { margin: 12px auto 30px; display:grid; grid-template-columns: repeat(auto-fit, minmax(240px,1fr)); gap:16px; width:94%; max-width:1200px; }
+.actividad-card { background: linear-gradient(180deg,#ffffff10,#00000010); border-radius:14px; padding:12px; box-shadow: 0 8px 24px rgba(0,0,0,0.25); color:#fff; text-align:left; }
+.actividad-card img { width:100%; height:130px; object-fit:cover; border-radius:8px; margin-bottom:10px; display:block; }
+.actividad-card h4 { color:#f3f169; margin-bottom:6px; }
+.actividad-card .desc { color:#eee; margin-bottom:6px; font-size:14px; }
+.actividad-card .beneficio { font-size:13px; color:#dfe; margin-bottom:8px; }
+.actividad-actions { display:flex; gap:8px; }
+.btn-act { flex:1; background:#4cd37a; border:none; color:#073; padding:8px; border-radius:8px; font-weight:600; cursor:pointer; }
+.btn-det { flex:1; background:#fff; color:#222; padding:8px; border-radius:8px; border:none; cursor:pointer; }
+
+/* feedback registro */
+#actividadFeedback { margin: 14px auto; max-width:920px; }
+
+/* registro lista */
+.registro-actividades { margin-top: 12px; max-width:920px; margin-left:auto; margin-right:auto; }
+.registro-actividades ul { list-style:none; padding-left:0; color:#fff; text-align:left; }
+
+/* small helper */
+.small { font-size:12px; color:#ddd; margin-top:8px; }
+
+/* RESPONSIVE tweaks */
+@media (max-width: 600px) {
+    .emot { font-size:14px; padding:12px; }
+    .actividad-card img { height:120px; }
+}
+
+/* === ACTIVIDADES === */
+.actividades li {
+    list-style: none;
+    background: #fff;
+    color: #333;
+    padding: 12px;
+    margin: 10px;
+    border-radius: 12px;
+    cursor: pointer;
+    max-width: 400px;
+    margin-left: auto;
+    margin-right: auto;
+}
+.actividades li.hecho {
+    background: #6ee7b7;
+    text-decoration: line-through;
+}

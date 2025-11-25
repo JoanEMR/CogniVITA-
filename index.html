@@ -1,0 +1,109 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Iniciar sesión - CogniVITA+</title>
+    <link rel="stylesheet" href="./CSS/index.css">
+</head>
+<body>
+
+    <main class="login-card" id="loginScreen">
+
+        <img src="./IMG/logo_cognitiva.png" alt="Logo CogniVITA+" class="logo">
+
+        <h1>Bienvenida a <span>CogniVITA+</span></h1>
+        <p>Tu espacio de bienestar y crecimiento mental 🌿</p>
+        <p> Si no tienes cuenta de Google, selecciona "crear cuenta"</p>
+
+        <!-- Botones de autenticación -->
+        <button class="btn-google" onclick="loginGoogle()">🔑 Ingresar con Google</button>
+        
+        <button class="btn-crear" onclick="mostrarFormulario()">✨ Crear una cuenta</button>
+
+        <!-- Patrocinadores -->
+        <div class="patrocinadores">
+            <h3>Patrocinan:</h3>
+            <div class="logos">
+                <img src="./IMG/logoAlcaldia.png" alt="Patrocinador 1">
+                
+                <img src="./IMG/hagalo_real-.png" alt="Patrocinador 3">
+            </div>
+        </div>
+    </main>
+
+
+    <!-- FORMULARIO DE CREACIÓN DE CUENTA -->
+    <main class="login-card hidden" id="createAccountScreen">
+
+        <h1>Crear Cuenta</h1>
+        <p>Ingresa tus datos para continuar</p>
+
+        <form id="formCrearCuenta">
+
+            <label>Nombre:</label>
+            <input type="text" id="nombre" required>
+
+            <label>Apellido:</label>
+            <input type="text" id="apellido" required>
+
+            <label>Teléfono:</label>
+            <input type="tel" id="telefono" required>
+
+            <label>Cédula:</label>
+            <input type="text" id="cedula" required>
+
+            <label>Edad:</label>
+            <input type="int" id="Edad" required>
+
+            <button type="submit" class="btn-crear">✨ Crear cuenta</button>
+
+            <button type="button" class="btn-volver" onclick="volverLogin()">⬅ Volver</button>
+        </form>
+    </main>
+
+
+    <script>
+    // BOTONES DE LOGIN SIMULADOS
+    function loginGoogle() {
+        alert("Redirigiendo a Google...");
+        window.location.href = "bienvenida.html";
+    }
+
+
+    // MOSTRAR FORMULARIO DE REGISTRO
+    function mostrarFormulario() {
+        document.getElementById("loginScreen").classList.add("hidden");
+        document.getElementById("createAccountScreen").classList.remove("hidden");
+    }
+
+    // VOLVER A LA PANTALLA INICIO
+    function volverLogin() {
+        document.getElementById("createAccountScreen").classList.add("hidden");
+        document.getElementById("loginScreen").classList.remove("hidden");
+    }
+
+    // PROCESAR CREACIÓN DE CUENTA
+    document.getElementById("formCrearCuenta").addEventListener("submit", function(e){
+        e.preventDefault();
+
+        const data = {
+            nombre: document.getElementById("nombre").value,
+            apellido: document.getElementById("apellido").value,
+            telefono: document.getElementById("telefono").value,
+            cedula: document.getElementById("cedula").value,
+            Edad: document.getElementById("Edad").value,
+        };
+
+        // Aquí luego conectamos Firebase
+        console.log("Datos guardados:", data);
+
+        alert("Cuenta creada exitosamente 🙌");
+
+        window.location.href = "bienvenida.html"; 
+    });
+
+    </script>
+
+</body>
+</html>

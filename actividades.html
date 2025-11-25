@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CogniVITA+ — Actividades diarias</title>
+    <link rel="stylesheet" href="./CSS/actividades.css">
+    <script src="./JS/emoc-act.js" defer></script>
+</head>
+<body>
+    <nav class="navbar">
+    <div class="nav-left">
+        <a href="bienvenida.html"><img src="./IMG/logo_cognitiva.png" class="logo-nav" alt="logo"></a>
+        
+    </div>
+    <div class="nav-links">
+        <a href="bienvenida.html">Inicio</a>
+        <a href="nosotros.html">Nosotros</a>
+        <a href="contacto.html">Contacto</a>
+    </div>
+    </nav>
+
+    <main>
+    <section class="actividades-intro"> 
+        <h2>Actividades para el bienestar y prevención cognitiva</h2>
+        <p>Estas actividades están orientadas a mantener la mente activa y reducir factores de riesgo de deterioro cognitivo.</p>
+    </section>
+
+    <!-- GRID de tarjetas de actividad; cada tarjeta tiene data-id único -->
+    <section class="actividades-grid" id="actividadesGrid">
+        <!-- Las tarjetas se generan dinámicamente desde main.js -->
+    </section>
+
+    <!-- Mensaje de feedback cuando marca actividad -->
+    <div id="actividadFeedback" class="consejo"></div>
+
+    <!-- Registro local: lista de actividades completadas hoy -->
+    <section class="registro-actividades">
+        <h4>Actividades completadas hoy</h4>
+        <ul id="registroList"></ul>
+    </section>
+    </main>
+
+    <footer id="contacto">
+    <p>📧 estefania.mol.ruiz@gmail.com | © 2025 CogniVITA+</p>
+    </footer>
+</body>
+</html>

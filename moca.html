@@ -1,0 +1,824 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>Test Cognitivo — CogniVITA+</title>
+
+<!-- ===== CSS (estilo azul claro, limpio y centrado) ===== -->
+<style>
+  :root{
+    --bg1: #eaf6ff;
+    --bg2: #f7fdff;
+    --primary: #2b7bb9;
+    --accent: #4aa3e0;
+    --card: #ffffff;
+    --muted: #556b7a;
+    --success: #2e7d32;
+    --warning: #f57c00;
+  }
+
+  *{box-sizing:border-box}
+  body{
+    margin:0;
+    font-family: "Poppins", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+    background: linear-gradient(180deg,var(--bg1),var(--bg2));
+    color: #123;
+    display:flex;
+    justify-content:center;
+    padding:28px;
+  }
+
+  .container{
+    width:100%;
+    max-width:920px;
+    background:var(--card);
+    border-radius:14px;
+    box-shadow: 0 8px 30px rgba(30,80,120,0.12);
+    padding:22px;
+  }
+
+  header{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:16px;
+    margin-bottom:18px;
+  }
+  header h1{ margin:0; color:var(--primary); font-size:1.5rem;}
+  header p{ margin:0; color:var(--muted); font-size:0.95rem;}
+
+  .instructions{
+    background: linear-gradient(90deg, rgba(74,163,224,0.06), rgba(43,123,185,0.03));
+    border-radius:10px;
+    padding:12px 14px;
+    margin-bottom:18px;
+    color:var(--muted);
+  }
+
+  .stage {
+    margin: 12px 0;
+  }
+
+  .card {
+    background: linear-gradient(180deg, #ffffff, #f7fbff);
+    border-radius: 10px;
+    padding: 14px;
+    border: 1px solid rgba(43,123,185,0.06);
+    margin-bottom: 12px;
+  }
+
+  .words-row { display:flex; gap:8px; flex-wrap:wrap; margin-top:8px; }
+  .word-pill {
+    background: #f0f9ff;
+    border-radius: 8px;
+    padding:8px 10px;
+    color: var(--primary);
+    font-weight:600;
+    box-shadow: 0 2px 6px rgba(43,123,185,0.06);
+  }
+
+  button {
+    background: var(--primary);
+    color: #fff;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 10px;
+    cursor:pointer;
+    font-weight:600;
+    transition: transform .12s;
+  }
+  button:hover{ transform: translateY(-2px); }
+  button.secondary { background: #e6f3ff; color: var(--primary); border:1px solid rgba(43,123,185,0.08); }
+  button.ghost { background: transparent; color:var(--primary); border:1px dashed rgba(43,123,185,0.12); }
+
+  .input, textarea {
+    width:100%;
+    padding:10px;
+    border-radius:8px;
+    border:1px solid rgba(18,50,80,0.08);
+    font-size:1rem;
+    margin-top:8px;
+  }
+  .visuoOption, .langOption, .absOption {
+  display: block;
+  width: 100%;
+  padding: 12px;
+  margin: 6px 0;
+  border-radius: 10px;
+  background: #f0f9ff;
+  border: 1px solid rgba(43,123,185,0.15);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.selected {
+  background: #2b7bb9 !important;
+  color: white !important;
+  border-color: #2b7bb9 !important;
+}
+
+
+  .grid {
+    display:grid;
+    grid-template-columns: repeat(auto-fit,minmax(220px,1fr));
+    gap:12px;
+    margin-top:10px;
+  }
+
+  .small-muted { color:var(--muted); font-size:0.9rem; }
+
+  .result {
+    text-align:center;
+    padding:14px;
+    border-radius:10px;
+    margin-top:14px;
+    font-weight:700;
+  }
+  .result.good { background: linear-gradient(90deg,#e8f7ff,#eaf9f4); color:var(--success); }
+  .result.mild { background: linear-gradient(90deg,#fff8e6,#fff3e6); color:var(--warning); }
+  .result.alert { background: linear-gradient(90deg,#fff1f1,#fff7f7); color:#b71c1c; }
+
+  footer {
+    margin-top:20px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    gap:12px;
+  }
+
+  /* responsive: mejorar visibilidad en móvil */
+  @media (max-width:600px){
+    header h1{ font-size:1.2rem; }
+    .grid{ grid-template-columns: 1fr; }
+  }
+  /* ---------------------
+   ESTILOS PARA OPCIONES
+----------------------*/
+
+/* Opciones normales */
+.opcion, .opcion-multi {
+    background: #e8f1ff;
+    border: 2px solid #bcd4ff;
+    padding: 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    color: #1a3d7c;
+    transition: 0.2s;
+}
+
+/* Hover */
+.opcion:hover, .opcion-multi:hover {
+    background: #d4e6ff;
+}
+
+/* Estado seleccionado */
+.opcion.selected, .opcion-multi.selected {
+    background: #1a73e8 !important;
+    color: white !important;
+    border-color: #0d47a1 !important;
+}
+/* ============================================================
+   FIX DEFINITIVO – Botones de selección (todos los pasos)
+   Conserva tu estilo, solo corrige conflicto entre clases
+   Añade mejoras visuales y coherencia entre botones
+============================================================ */
+
+/* Estado base (estilo unificado y compatible) */
+.visuoOption,
+.langOption,
+.absOption,
+.opcion,
+.opcion-multi {
+    background: #e8f1ff;                  /* Fondo suave */
+    border: 2px solid #bcd4ff;            /* Borde azul claro */
+    padding: 12px;
+    border-radius: 12px;                  /* Bordes más modernos */
+    cursor: pointer;
+    font-weight: 600;
+    color: #1a3d7c;                       /* Azul elegante */
+    transition: all 0.18s ease-in-out;
+    user-select: none;
+
+    /* Efecto de elevación suave */
+    box-shadow: 0 1px 2px rgba(0,0,0,0.03);
+}
+
+/* Hover real, consistente y visible */
+.visuoOption:hover,
+.langOption:hover,
+.absOption:hover,
+.opcion:hover,
+.opcion-multi:hover {
+    background: #d4e6ff;
+    transform: translateY(-1px);          /* leve levantamiento */
+    box-shadow: 0 4px 8px rgba(0,0,0,0.06);
+}
+
+/* Estado seleccionado */
+.visuoOption.selected,
+.langOption.selected,
+.absOption.selected,
+.opcion.selected,
+.opcion-multi.selected {
+    background: #1a73e8 !important;       /* Azul Google */
+    color: #ffffff !important;            /* Texto blanco */
+    border-color: #0d47a1 !important;
+    box-shadow: 0 4px 10px rgba(26,115,232,0.35) !important;
+    transform: translateY(-2px);
+}
+
+/* Corrección para botones que estaban quedando blancos */
+button:disabled,
+.opcion.disabled,
+.opcion-multi.disabled {
+    background: #f4f4f4 !important;
+    color: #aaa !important;
+    border-color: #ddd !important;
+    cursor: not-allowed !important;
+    opacity: 0.7;
+}
+
+/* =======================================
+   Mejoras opcionales pero recomendadas
+======================================= */
+
+/* Animación de click */
+.visuoOption:active,
+.langOption:active,
+.absOption:active,
+.opcion:active,
+.opcion-multi:active {
+    transform: scale(0.97);
+}
+
+/* Mejor legibilidad de texto */
+.opcion,
+.opcion-multi,
+.visuoOption,
+.langOption,
+.absOption {
+    font-size: 1rem;
+    letter-spacing: 0.3px;
+}
+
+/* Extra: mejora visual del contenedor de cada paso */
+.paso {
+    border: 1px solid #dce9ff;
+    padding: 16px 22px;
+    border-radius: 15px;
+    background: #f8fbff;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.04);
+    margin-bottom: 25px;
+}
+
+
+</style>
+</head>
+
+<body>
+  <div class="container" role="main">
+    <header>
+      <div>
+        <h1>Test Cognitivo — CogniVITA+</h1>
+        <p class="small-muted">Evaluación rápida para detección de deterioro cognitivo (uso clínico preliminar).</p>
+      </div>
+      <div>
+        <p class="small-muted">Duración aprox: 6–12 min</p>
+        <p class="small-muted">Automático y privado (local)</p>
+      </div>
+    </header>
+
+    <div class="instructions card">
+      <strong>Instrucciones generales:</strong>
+      <ul>
+        <li>Contesta con calma. No es un examen escolar: responde lo que recuerdes.</li>
+        <li>Este test provee una guía inicial — la interpretación clínica la hace una estudiante de medicina.</li>
+        <li>Al final aparecerá tu puntaje y una recomendación según el resultado.</li>
+      </ul>
+    </div>
+
+    <!-- ====== START: Presentación de palabras para memorizar (se usarán en recall diferido) ====== -->
+    <section id="stage-words" class="stage card">
+      <h3>Paso 1 — Memoriza estas 5 palabras</h3>
+      <p class="small-muted">Te las mostraremos 6 segundos y luego las ocultaremos. Más adelante te pediremos que las recuerdes (fíjate bien).</p>
+
+      <div id="wordList" class="words-row" aria-live="polite"></div>
+
+      <div style="margin-top:12px;">
+        <button id="btn-showWords">Mostrar palabras (6s)</button>
+      </div>
+    </section>
+
+    <!-- ====== Orientation (4 items) ====== -->
+    <section id="stage-orientation" class="stage card">
+      <h3>Paso 2 — Orientación (responde la pregunta)</h3>
+      <p class="small-muted">Escribe la respuesta exacta que se pide.</p>
+      <div class="grid">
+        <div>
+          <label>¿En qué año estamos?</label>
+          <input id="q-year" class="input" placeholder="Ej. 2020">
+        </div>
+        <div>
+          <label>¿En qué mes estamos?</label>
+          <input id="q-month" class="input" placeholder="Ej. Mayo">
+        </div>
+        <div>
+          <label>¿Qué día de la semana es hoy?</label>
+          <input id="q-weekday" class="input" placeholder="Ej. lunes">
+        </div>
+        <div>
+          <label>¿En qué ciudad/ciudadela/municipio te encuentras ahora?</label>
+          <input id="q-place" class="input" placeholder="Ej. Bogota">
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Attention: Letter Tapping or signal detection ====== -->
+    <section id="stage-attention" class="stage card">
+      <h3>Paso 3 — Atención (detecta la letra 'A')</h3>
+      <p class="small-muted">Se mostrará una corta secuencia de letras. Haz clic en el botón cada vez que veas la letra <strong>A</strong>. Al terminar escribe cuántas veces pulsaste.</p>
+      <div style="margin:10px 0;">
+        <button id="btn-startLetters" class="secondary">Iniciar secuencia (10 letras)</button>
+      </div>
+      <div id="lettersArea" class="card small-muted" style="min-height:48px; display:flex; align-items:center; justify-content:center; font-weight:700;"></div>
+
+      <label style="margin-top:8px;">Número de pulsaciones que hiciste:</label>
+      <input id="q-letters-count" class="input" placeholder="Ej. 4">
+    </section>
+
+    <!-- ====== Digit span backward (working memory) ====== -->
+    <section id="stage-digits" class="stage card">
+      <h3>Paso 4 — Memoria de trabajo (voltea los dígitos)</h3>
+      <p class="small-muted">Verás una secuencia de 4 números. Escribe la secuencia invertida (al revés).</p>
+      <div style="margin:10px 0;">
+        <button id="btn-showDigits" class="secondary">Mostrar dígitos</button>
+      </div>
+      <div id="digitsArea" class="card small-muted" style="min-height:48px; display:flex; align-items:center; justify-content:center; font-weight:700;"></div>
+      <label style="margin-top:8px;">Secuencia invertida:</label>
+      <input id="q-digits-back" class="input" placeholder="Ej. si fue 3 7 1 8 → escribe 8173">
+    </section>
+
+    <!-- ====== Calculation: Serial subtraction (3 pasos) ====== -->
+    <section id="stage-calc" class="stage card">
+      <h3>Paso 5 — Cálculo (restas sucesivas)</h3>
+      <p class="small-muted">Comienza en <strong>100</strong> y resta 7 tres veces. Escribe los tres resultados separados por comas (ej: 90,86 ,79).</p>
+      <input id="q-sub" class="input" placeholder="Ej. 90,86,79">
+    </section>
+
+    <!-- ====== Executive / Trail task (orden alternado) ====== -->
+    <section id="stage-trail" class="stage card">
+      <h3>Paso 6 — Ejecución (orden alternado)</h3>
+      <p class="small-muted">Haz clic en los botones en el orden correcto: 1 → A → 2 → B → 3 → C. (simula tarea de alternancia mental)</p>
+      <div id="trailArea" class="grid"></div>
+      <div style="margin-top:8px;"><small class="small-muted">Secuencia elegida: <span id="trailSeq">—</span></small></div>
+      <div style="margin-top:8px;">
+        <button id="btn-resetTrail" class="ghost">Reiniciar orden</button>
+      </div>
+    </section>
+
+    <!-- ====== Visuospatial (pattern recognition multiple choice) ====== -->
+    <section id="stage-visuo" class="stage card">
+      <h3>Paso 7 — Visuoespacial / Reconocimiento</h3>
+      <p class="small-muted">Selecciona la figura que es idéntica a la original (solo una correcta).</p>
+      <div style="margin:8px 0;">
+        <div id="visuoOriginal" class="card" style="display:inline-block; padding:8px;">◼◼◻◼</div>
+      </div>
+      <div class="grid" style="margin-top:8px;">
+        <button class="visuoOption" data-val="A">◼◼◻◼</button>
+        <button class="visuoOption" data-val="B">◻◼◼◼</button>
+        <button class="visuoOption" data-val="C">◼◻◼◼</button>
+        <button class="visuoOption" data-val="D">◼◼◼◻</button>
+      </div>
+    </section>
+
+    <!-- ====== Language: Naming (multiple choice) ====== -->
+    <section id="stage-lang" class="stage card">
+      <h3>Paso 8 — Lenguaje (nombres)</h3>
+      <p class="small-muted">Elige el nombre correcto de la descripción.</p>
+      <div class="grid">
+        <div>
+          <label>Objeto: "Sirve para escribir en papel"</label>
+          <div>
+            <button class="langOption" data-val="boli">Lapiz</button>
+            <button class="langOption" data-val="vaso">Vaso</button>
+            <button class="langOption" data-val="silla">Silla</button>
+          </div>
+        </div>
+        <div>
+          <label>Objeto: "Se usa para mantener el tiempo en la cocina"</label>
+          <div>
+            <button class="langOption" data-val="reloj">Temporizador / Reloj</button>
+            <button class="langOption" data-val="libro">Libro</button>
+            <button class="langOption" data-val="cuchillo">Cuchillo</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====== Abstraction: similitudes (multiple choice) ====== -->
+    <section id="stage-abs" class="stage card">
+      <h3>Paso 9 — Abstracción</h3>
+      <p class="small-muted">¿Qué tienen en común "manzana" y "plátano"?</p>
+      <div style="margin-top:8px;">
+        <button class="absOption" data-val="fruta">Son fruta</button>
+        <button class="absOption" data-val="color">Tienen color similar</button>
+        <button class="absOption" data-val="lugar">Crece bajo tierra</button>
+      </div>
+    </section>
+
+    <!-- ====== Delayed recall (recuerdo de las 5 palabras) ====== -->
+    <section id="stage-recall" class="stage card">
+      <h3>Paso 10 — Recuerdo diferido</h3>
+      <p class="small-muted">Escribe las palabras que memorizaste al principio (en cualquier orden). Cada palabra correcta cuenta 1 punto.</p>
+      <textarea id="q-recall" placeholder="Escribe las palabras aquí, separadas por comas..." rows="3" class="input"></textarea>
+    </section>
+
+    <!-- ====== Self-report mood / Function (opcional) ====== -->
+    <section id="stage-mood" class="stage card">
+      <h3>Paso 11 — Función / ánimo (auto-reporte)</h3>
+      <p class="small-muted">En la última semana, ¿has notado dificultades para realizar tareas habituales?</p>
+      <select id="q-mood" class="input">
+        <option value="">Selecciona</option>
+        <option value="0">No</option>
+        <option value="1">Un poco</option>
+        <option value="2">Bastante</option>
+      </select>
+    </section>
+
+    <!-- ====== Attention count (tarea breve de escucha o conteo) ====== -->
+    <section id="stage-count" class="stage card">
+      <h3>Paso 12 — Conteo</h3>
+      <p class="small-muted">Aquí tienes una pequeña suma: 4 + 7 + 5 = ? Escribe el resultado.</p>
+      <input id="q-sum" class="input" placeholder="Ej. 20">
+    </section>
+
+    <!-- ====== Submit y resultado ====== -->
+    <div style="display:flex; gap:12px; margin-top:12px; align-items:center;">
+      <button id="btn-submit">Calcular puntaje y ver resultado</button>
+      <button id="btn-reset" class="secondary">Reiniciar test</button>
+      <div style="margin-left:auto" class="small-muted">Puntaje máximo: <strong>12</strong></div>
+    </div>
+
+    <div id="resultBox" class="stage"></div>
+
+    <footer>
+      <div class="small-muted">CogniVITA+ — Herramienta de cribado (no diagnóstico)</div>
+      <div class="small-muted">© 2025</div>
+    </footer>
+  </div>
+
+<!-- ====== JS: lógica del test, puntuación y mensajes ====== -->
+<script>
+/*
+  Test cognitivo propio - JS
+  - 12 items (auto-evaluables)
+  - manejo de palabras para memoria (presentación y recall)
+  - secuencia de letras para detectar 'A'
+  - digit span (mostrar secuencia y esperar respuesta invertida)
+  - trail (orden alternado) implementado por botones
+  - scoring y mensajes finales con recomendaciones
+*/
+
+/* ===== UTILIDADES ===== */
+function pickRandom(arr){ return arr[Math.floor(Math.random()*arr.length)]; }
+function normalizeText(s){ return String(s||'').trim().toLowerCase(); }
+
+/* ===== 1) Palabras a memorizar (se muestran al inicio) ===== */
+const palabrasBase = ["sol","manzana","casa","perro","libro"]; // simple y neutrales
+const wordListEl = document.getElementById("wordList");
+const btnShow = document.getElementById("btn-showWords");
+let currentWords = [...palabrasBase]; // para permitir personalizar si quieres
+
+btnShow.addEventListener("click", ()=>{
+  // mostrar por 6s
+  wordListEl.innerHTML = "";
+  currentWords.forEach(w=>{
+    const span = document.createElement("div");
+    span.className = "word-pill";
+    span.textContent = w;
+    wordListEl.appendChild(span);
+  });
+  btnShow.disabled = true;
+  setTimeout(()=>{
+    wordListEl.innerHTML = '<span class="small-muted">Palabras ocultas — recuerda lo que viste.</span>';
+  }, 6000);
+});
+
+/* ===== 2) Atención - secuencia de letras y conteo de 'A' ===== */
+const lettersArea = document.getElementById("lettersArea");
+const btnLetters = document.getElementById("btn-startLetters");
+const qLettersCount = document.getElementById("q-letters-count");
+let actualLetterSeq = [];
+btnLetters.addEventListener("click", ()=>{
+  btnLetters.disabled = true;
+  lettersArea.textContent = "Preparando...";
+  // crear secuencia de 10 letras con 2-4 apariciones de 'A'
+  const letters = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  const n = 10;
+  const countA = 2 + Math.floor(Math.random()*3); // 2..4
+  actualLetterSeq = [];
+  // push letters ensuring countA 'A's
+  let aPlaced=0;
+  for(let i=0;i<n;i++){
+    if (i >= n - (countA - aPlaced)) {
+      actualLetterSeq.push('A'); aPlaced++;
+    } else {
+      // aleatorio entre A o otra, respecting max
+      const pick = (Math.random() < 0.12 && aPlaced < countA) ? 'A' : letters.charAt(Math.floor(Math.random()*letters.length));
+      if (pick === 'A') aPlaced++;
+      actualLetterSeq.push(pick);
+    }
+  }
+  // mostrar una por una cada 700ms
+  lettersArea.textContent = "";
+  let idx=0;
+  const t = setInterval(()=>{
+    lettersArea.textContent = actualLetterSeq[idx];
+    idx++;
+    if(idx >= actualLetterSeq.length){ clearInterval(t); lettersArea.textContent = "Fin de secuencia."; btnLetters.disabled=false; }
+  },700);
+});
+
+/* ===== 3) Digit span (mostrar secuencia, luego invertir) ===== */
+const btnDigits = document.getElementById("btn-showDigits");
+const digitsArea = document.getElementById("digitsArea");
+const qDigitsBack = document.getElementById("q-digits-back");
+let currentDigits = [];
+btnDigits.addEventListener("click", ()=>{
+  btnDigits.disabled=true;
+  // generar 4 dígitos aleatorios 1-9
+  currentDigits = [];
+  for(let i=0;i<4;i++) currentDigits.push(1 + Math.floor(Math.random()*9));
+  digitsArea.textContent = currentDigits.join(" ");
+  // ocultar a los 4s
+  setTimeout(()=>{
+    digitsArea.textContent = "------";
+    btnDigits.disabled=false;
+  },4000);
+});
+
+// ===== 4) Trail (orden alternado extendido hasta 10-J) =====
+const trailArea = document.getElementById("trailArea");
+const trailSeqDisplay = document.getElementById("trailSeq");
+const btnResetTrail = document.getElementById("btn-resetTrail");
+
+// Crear botones 1–10 y A–J mezclados
+const trailButtons = ["1","2","3","4","5","6","7","8","9","10","A","B","C","D","E","F","G","H","I","J"];
+let trailOrder = [];
+
+function renderTrailButtons(){
+  trailArea.innerHTML = "";
+  const shuffled = [...trailButtons].sort(()=>Math.random() - 0.5);
+  shuffled.forEach(val => {
+    const b = document.createElement("button");
+    b.className = "input";
+    b.style.padding = "10px";
+    b.style.margin = "4px";
+    b.textContent = val;
+    b.addEventListener("click", () => {
+      trailOrder.push(val);
+      b.disabled = true;
+      b.style.background = "#28a745";
+      b.style.color = "white";
+      trailSeqDisplay.textContent = trailOrder.join(" → ");
+    });
+    trailArea.appendChild(b);
+  });
+}
+
+// Reiniciar secuencia
+btnResetTrail.addEventListener("click", () => {
+  trailOrder = [];
+  trailSeqDisplay.textContent = "—";
+  renderTrailButtons();
+});
+
+renderTrailButtons();
+
+/* ===== 5) Visuoespacial & Language & Abstraction - manejo simple por opciones ===== */
+let visuoChoice = null;
+document.querySelectorAll(".visuoOption").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll(".visuoOption").forEach(x=>x.classList.remove("selected"));
+    b.classList.add("selected");
+    visuoChoice = b.dataset.val;
+  });
+});
+
+//vent listener (o detector de eventos) es una función o método,espera a que ocurra un evento específico en un programa o aplicación, como un clic de ratón, una pulsación de teclado o un movimiento del mouse, y luego ejecuta un código en respuesta a ese evento.
+let langChoices = {}; // por grupo      esta linea hasta (".lanOption") encuentra todos los botones del test que tienen la clase
+document.querySelectorAll(".langOption").forEach(b => { //, .forEach(...) ejecuta una función para cada botón
+  b.addEventListener("click", () => { // Agrega un "event listener": cuando el usuario haga clic en un botón, se ejecuta esta función
+    // Encontrar el grupo correcto: el div hijo directo del .grid en #stage-lang
+    const groupDiv = b.closest("#stage-lang .grid > div"); 
+    if (!groupDiv) return;
+
+    const allGroups = Array.from(document.querySelectorAll("#stage-lang .grid > div"));
+    const idx = allGroups.indexOf(groupDiv);
+
+    if (idx >= 0) {
+      // Quitar 'selected' de todos los botones en este grupo
+      groupDiv.querySelectorAll(".langOption").forEach(btn => {
+        btn.classList.remove("selected");
+      });
+
+      // Marcar el botón clicado
+      b.classList.add("selected");
+      langChoices["g" + idx] = b.dataset.val;
+    }
+  });
+});
+
+let absChoice = null;
+document.querySelectorAll(".absOption").forEach(b=>{
+  b.addEventListener("click", ()=>{
+    document.querySelectorAll(".absOption").forEach(x=>x.classList.remove("selected"));
+    b.classList.add("selected");
+    absChoice = b.dataset.val;
+  });
+});
+
+/* ===== 6) Submit: calcular puntaje basado en respuestas ===== */
+const btnSubmit = document.getElementById("btn-submit");
+const btnReset = document.getElementById("btn-reset");
+const resultBox = document.getElementById("resultBox");
+
+btnSubmit.addEventListener("click", ()=>{
+  // puntuación por ítem (0 o 1), total máximo 12
+  let score = 0;
+  const details = [];
+
+  // ORIENTATION (4 items) - año, mes, día, lugar
+  const year = normalizeText(document.getElementById("q-year").value);
+  const month = normalizeText(document.getElementById("q-month").value);
+  const weekday = normalizeText(document.getElementById("q-weekday").value);
+  const place = normalizeText(document.getElementById("q-place").value);
+  const now = new Date();
+  // comprobaciones flexibles: permitir mes en texto (es), weekday en texto, lugar comprobar no vacío
+  if(year && year.includes(String(now.getFullYear()))) { score++; details.push("Año correcto"); } 
+  else details.push("Año incorrecto");
+  // month: comparar con nombre en español
+    const meses = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+  if(month && meses[now.getMonth()] && month === meses[now.getMonth()]){ score++; details.push("Mes correcto"); } 
+  else details.push("Mes incorrecto");
+
+  const dias = ["domingo","lunes","martes","miércoles","miercoles","jueves","viernes","sábado","sabado"];
+  const diaHoy = now.toLocaleDateString('es-ES',{weekday:'long'}).toLowerCase();
+  if(weekday && (weekday === diaHoy || (weekday === 'miercoles' && diaHoy==='miércoles'))){ score++; details.push("Día correcto"); } 
+  else details.push("Día incorrecto");
+
+  if(place && place.length >= 2){ score++; details.push("Lugar informado"); } 
+  else details.push("Lugar vacío");
+  // ATTENTION: letter A count
+  const userCount = parseInt(document.getElementById("q-letters-count").value || "0",10);
+  const actualA = actualLetterSeq.filter(x=>x==='A').length;
+  if(userCount === actualA){ score++; details.push("Atención (conteo A) correcto"); } 
+  else details.push(`Atención incorrecto (esperado ${actualA})`);
+
+  // DIGIT SPAN backward
+  const userDigitsBack = normalizeText(document.getElementById("q-digits-back").value).replace(/\s+/g,'');
+  const correctDigitsBack = currentDigits.slice().reverse().join("");
+  if(currentDigits.length>0 && userDigitsBack === correctDigitsBack){ score++; details.push("Digit span correcto"); } 
+  else details.push("Digit span incorrecto");
+
+  // SERIAL SUBTRACTION
+  const subInput = normalizeText(document.getElementById("q-sub").value);
+  let subOk = false;
+  if(subInput){
+    // compute expected: 100-7=93, 93-7=86, 79
+    const expected = ["93","86","79"];
+    const parts = subInput.split(',').map(s=>s.trim());
+    if(parts.length>=3 && parts[0]===expected[0] && parts[1]===expected[1] && parts[2]===expected[2]) subOk = true;
+  } 
+  if(subOk){ score++; details.push("Cálculo correcto"); } 
+  else details.push("Cálculo incorrecto");
+
+  // TRAIL: expected order ["1","A","2","B","3","C","4","D","5","E","6","F","7","G","8","H","9","I","10","J"]
+    const expectedTrail = ["1","A","2","B","3","C","4","D","5","E","6","F","7","G","8","H","9","I","10","J"];
+
+  if(trailOrder.join(",") === expectedTrail.join(",")){ score++; details.push("Trail correcto(completó toda la secuencia 1–10 y A–J)"); } else details.push("Trail incorrecto y/o incompleto");
+
+  // VISUO: correct option A (we set original as A)
+  if(visuoChoice === "A"){ score++; details.push("Visuoespacial correcto"); } else details.push("Visuoespacial incorrecto");
+
+  /* ===== 7. LENGUAJE ===== */
+  const langKeys = Object.keys(langChoices);
+  if(langKeys.length > 0){
+    const g0 = langChoices["g0"] || "";
+    const g1 = langChoices["g1"] || "";
+    if(g0 === "boli"){ score++; details.push("Lenguaje #1 correcto"); } else details.push(`Lenguaje #1 incorrecto (${g0||"sin respuesta"})`);
+    if(g1 === "reloj"){ score++; details.push("Lenguaje #2 correcto"); } else details.push(`Lenguaje #2 incorrecto (${g1||"sin respuesta"})`);
+  } else {
+    details.push("Lenguaje sin respuesta");
+  }
+
+  /* ===== 8. ABSTRACCIÓN ===== */
+  if(absChoice){ 
+    if(absChoice === "fruta"){ score++; details.push("Abstracción correcta"); } 
+    else details.push("Abstracción incorrecta");
+  } else details.push("Abstracción sin respuesta");
+
+  /* ===== 9. MEMORIA ===== */
+  const recallText = normalizeText(document.getElementById("q-recall").value);
+  const recallWords = recallText.split(',').map(s=>s.trim()).filter(Boolean);
+  let recallCorrects = 0;
+  currentWords.forEach(w=>{
+    if(recallWords.some(r=> normalizeText(r) === normalizeText(w))) recallCorrects++;
+  });
+  if(recallCorrects >= 3){ score++; details.push(`Memoria correcta (${recallCorrects}/5)`); } 
+  else details.push(`Memoria baja (${recallCorrects}/5)`);
+
+  /* ===== 10. SUMA FINAL ===== */
+  const sumAns = parseInt(document.getElementById("q-sum").value||"",10);
+  if(!isNaN(sumAns) && sumAns === (4+7+5)){ score++; details.push("Cálculo final correcto"); } 
+  else details.push("Cálculo final incorrecto");
+
+  // Mostrar resultado
+  renderResult(score, details);
+});
+
+/* ====== Reset test ====== */
+document.getElementById("btn-reset").addEventListener("click", ()=>{
+  // reset inputs and state
+  document.querySelectorAll("input").forEach(i=>i.value="");
+  document.querySelectorAll("textarea").forEach(t=>t.value="");
+  document.querySelectorAll(".selected").forEach(s=>s.classList.remove("selected"));
+  currentDigits = [];
+  currentWords = [...palabrasBase];
+  wordListEl.innerHTML = '<span class="small-muted">Palabras ocultas — muéstralas de nuevo.</span>';
+  digitsArea.textContent = "";
+  lettersArea.textContent = "";
+  trailOrder=[];
+  trailSeqDisplay.textContent = "—";
+  visuoChoice = null; langChoices={}; absChoice=null;
+  renderTrailButtons();
+  resultBox.innerHTML = "";
+});
+
+/* ====== Render result e interpretación ====== */
+function renderResult(score, details){
+  // build message and recommendations
+  const node = document.createElement("div");
+  node.className = "card";
+  node.innerHTML = `<h3>Resultado: ${score} / 12</h3>`;
+
+  // Interpretation thresholds (ajustables)
+  // 11-12: Normal
+  // 8-10: Ligeras dificultades - monitorizar
+  // 4-7: Riesgo moderado - aconsejar evaluación clínica
+  // 0-3: Riesgo alto - evaluación clínica urgente
+  let interpret = "";
+  let cls = "good"; // default
+  if(score >= 11){
+    interpret = "<strong>Perfil:</strong> Puntaje dentro del rango esperado. Sin signos claros de deterioro cognitivo. Mantén actividades protectoras (ejercicio, sueño, actividad social).";
+    cls = "good";
+  } else if(score >= 8){
+    interpret = "<strong>Perfil:</strong> Resultados con ligeras dificultades. Se recomienda seguimiento y repetir evaluación en semanas/meses. Promover actividades cognitivas y control de factores vasculares.";
+    cls = "mild";
+  } else if(score >= 4){
+    interpret = "<strong>Perfil:</strong> Señales de deterioro cognitivo leve-moderado. Recomendado derivar a evaluación médica especializada (neurología/psicología) y pruebas complementarias.";
+    cls = "alert";
+  } else {
+    interpret = "<strong>Perfil:</strong> Puntaje bajo. Riesgo elevado de deterioro cognitivo. Buscar evaluación clínica urgente y valoración multidisciplinaria.";
+    cls = "alert";
+  }
+
+  // recomendaciones prácticas (varias, para variedad)
+  const recomendaciones = [
+    "Mantener actividad física regular (30 min/día si es posible).",
+    "Estimulación cognitiva diaria: leer, juegos mentales, aprender algo nuevo.",
+    "Controlar factores vasculares: presión arterial, glucemia, colesterol.",
+    "Dormir 7–9 horas y mantener rutina de sueño.",
+    "Socializar y mantener red de apoyo.",
+    "Consultar con profesional de la salud para valoración más completa."
+  ];
+  const recHtml = recomendaciones.map(r=>`<li>${r}</li>`).join("");
+
+  node.innerHTML += `<div class="result ${cls}" role="status">${interpret}</div>
+    <h4>Recomendaciones:</h4>
+    <ul>${recHtml}</ul>
+    <details style="margin-top:10px;"><summary>Ver detalles de las respuestas</summary>
+      <pre style="white-space:pre-wrap; font-size:0.95rem; color:var(--muted);">${details.join("\\n")}</pre>
+    </details>
+  `;
+
+  // limpiar previo y mostrar
+  resultBox.innerHTML = "";
+  resultBox.appendChild(node);
+
+  // opcional: guardar resultado localmente (historial)
+  try{
+    const hist = JSON.parse(localStorage.getItem("cognivita_test_history")||"[]");
+    hist.unshift({ score, date: new Date().toISOString() });
+    if(hist.length>100) hist.length=100;
+    localStorage.setItem("cognivita_test_history", JSON.stringify(hist));
+  }catch(e){}
+}
+
+/* ===== init small UI defaults ===== */
+wordListEl.innerHTML = '<span class="small-muted">Haz click en "Mostrar palabras" para empezar.</span>';
+</script>
+</body>
+</html>

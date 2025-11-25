@@ -1,0 +1,146 @@
+Emociones
+<!DOCTYPE html>*/
+<html lang="es">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>CogniVITA+ — Manejo de emociones</title>
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="./CSS/emoc_act.css">
+
+    <!-- JS global -->
+    <script src="./JS/emoc-act.js" defer></script>
+
+    <!-- Íconos profesionales Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+
+    <style>
+        /* Solo para que los iconos mantengan tamaño similar a tus emojis */
+        .icon {
+            width: 22px;
+            height: 22px;
+            stroke-width: 2;
+            vertical-align: middle;
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR -->
+    <nav class="navbar">
+        <div class="nav-left">
+            <a href="bienvenida.html"><img src="./IMG/logo_cognitiva.png" class="logo-nav" alt="logo"></a>
+            <span class="titulo">CogniVITA+</span> 
+        </div>
+        <div class="nav-links">
+            <a href="bienvenida.html">Inicio</a>
+            <a href="nosotros.html">Nosotros</a>
+            <a href="contacto.html">Contacto</a>
+        </div>
+    </nav>
+
+    <main class="emociones-container">
+
+        <h2>¿Cómo te sientes hoy?</h2>
+        <p>Selecciona todas las sensaciones que aplican — te daremos un mensaje de apoyo y un consejo.</p>
+
+        <div class="emociones-grid">
+
+            <!-- Fila 1 -->
+            <button class="emot" data-emocion="cansancio">
+                <i data-lucide="bed" class="icon"></i> Cansancio
+            </button>
+
+            <button class="emot" data-emocion="estres">
+                <i data-lucide="zap" class="icon"></i> Estrés
+            </button>
+
+            <button class="emot" data-emocion="alegria">
+                <i data-lucide="smile" class="icon"></i> Alegría
+            </button>
+
+            <button class="emot" data-emocion="energia">
+                <i data-lucide="battery-charging" class="icon"></i> Energía
+            </button>
+
+            <!-- Fila 2 -->
+            <button class="emot" data-emocion="fuerza">
+                <i data-lucide="dumbbell" class="icon"></i> Fuerza
+            </button>
+
+            <button class="emot" data-emocion="vitalidad">
+                <i data-lucide="leaf" class="icon"></i> Vitalidad
+            </button>
+
+            <button class="emot" data-emocion="ansiedad">
+                <i data-lucide="alert-triangle" class="icon"></i> Ansiedad
+            </button>
+
+            <button class="emot" data-emocion="dolor">
+                <i data-lucide="bandage" class="icon"></i> Dolor corporal
+            </button>
+
+            <!-- Fila 3 -->
+            <button class="emot" data-emocion="falta_de">
+                <i data-lucide="circle-slash" class="icon"></i> Falta de... (motivación/energía)
+            </button>
+
+            <button class="emot" data-emocion="optimismo">
+                <i data-lucide="sun" class="icon"></i> Optimismo
+            </button>
+
+            <button class="emot" data-emocion="motivacion">
+                <i data-lucide="flame" class="icon"></i> Motivación
+            </button>
+
+            <button class="emot" data-emocion="claridad">
+                <i data-lucide="focus" class="icon"></i> Claridad mental
+            </button>
+
+            <!-- Fila 4 -->
+            <button class="emot" data-emocion="inspiracion">
+                <i data-lucide="sparkles" class="icon"></i> Inspiración
+            </button>
+
+            <button class="emot" data-emocion="melancolia">
+                <i data-lucide="cloud-drizzle" class="icon"></i> Melancolía
+            </button>
+
+            <button class="emot" data-emocion="tristeza">
+                <i data-lucide="frown" class="icon"></i> Tristeza
+            </button>
+
+            <button class="emot" data-emocion="calma">
+                <i data-lucide="cloud" class="icon"></i> Calma
+            </button>
+        </div>
+
+        <textarea id="comentarioEmocion" placeholder="¿Quieres añadir un comentario sobre cómo te sientes? (opcional)"></textarea>
+
+        <div class="emot-actions">
+            <button id="registrarEmocionesBtn" class="btn-registrar">Registrar mi estado</button>
+            <button id="borrarSeleccionBtn" class="btn-limpiar">Limpiar selección</button>
+        </div>
+
+        <div id="consejoBox" class="consejo"></div>
+
+        <div class="historial">
+            <h4>Tus últimos registros</h4>
+            <ul id="historialList"></ul>
+        </div>
+
+    </main>
+
+
+    <footer id="contacto">
+        <p>📧 estefania.mol.ruiz@gmail.com | © 2025 CogniVITA+</p>
+    </footer>
+
+    <script>
+        lucide.createIcons();
+    </script>
+
+</body>
+</html>
+

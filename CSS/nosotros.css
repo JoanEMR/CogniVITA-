@@ -1,0 +1,112 @@
+/* === ESTILOS GENERALES === */
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #fff7b2, #b8f5c7, #b5e8ff);
+    background-attachment: fixed;
+    color: #333;
+    text-align: center;
+}
+
+/* === ENCABEZADO === */
+header {
+    background: rgba(255, 255, 255, 0.5);
+    padding: 70px 20px;
+    backdrop-filter: blur(8px);
+    text-shadow: 1px 1px 4px rgba(255, 255, 255, 0.5);
+}
+
+header h1 {
+    font-size: 2.6em;
+    color: #2a5d67;
+    margin-bottom: 10px;
+}
+
+header p {
+    font-size: 1.2em;
+    color: #417b57;
+}
+
+/* === EQUIPO === */
+.equipo {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 50px;
+    padding: 80px 20px;
+}
+
+.miembro {
+    background: rgba(255, 255, 255, 0.8);
+    border-radius: 25px;
+    padding: 35px;
+    width: 300px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    backdrop-filter: blur(5px);
+    transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+.miembro:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.miembro img {
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-bottom: 20px;
+    border: 4px solid #a1e4c2;
+    box-shadow: 0 0 15px rgba(161, 228, 194, 0.7);
+}
+
+.miembro h2 {
+    color: #2a5d67;
+    font-size: 1.5em;
+    margin-bottom: 5px;
+}
+
+.cargo {
+    color: #ff9f68;
+    font-weight: 600;
+    font-size: 0.95em;
+    margin-bottom: 15px;
+}
+
+.miembro p {
+    color: #444;
+    line-height: 1.5;
+}
+
+/* === MISIÓN === */
+.mision {
+    background: linear-gradient(135deg, #fff0a5, #ffd1dc, #c8f5b4);
+    padding: 70px 20px;
+    border-top: 2px solid rgba(255, 255, 255, 0.4);
+    border-bottom: 2px solid rgba(255, 255, 255, 0.4);
+}
+
+.mision h2 {
+    font-size: 2em;
+    margin-bottom: 20px;
+    color: #3d6e55;
+}
+
+.mision p {
+    font-size: 1.1em;
+    max-width: 700px;
+    margin: auto;
+    line-height: 1.7;
+    color: #333;
+}
+
+/* === PIE DE PÁGINA === */
+footer {
+    background: rgba(255, 255, 255, 0.6);
+    padding: 25px;
+    font-size: 0.9em;
+    letter-spacing: 0.5px;
+    color: #3c6b52;
+    border-top: 1px solid rgba(0, 0, 0, 0.1);
+}

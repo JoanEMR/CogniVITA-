@@ -1,0 +1,131 @@
+/* === REINICIO BÁSICO === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* === ESTILO GENERAL === */
+body {
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(180deg, #e3f3ff 0%, #d9f0ff 100%);
+    color: #333;
+    min-height: 100vh;
+}
+
+/* === NAVBAR === */
+.navbar {
+    position: fixed;
+    top: 0;
+    width: 100%;
+    padding: 12px 30px;
+    background: rgba(255,255,255,0.8);
+    backdrop-filter: blur(8px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.05);
+    z-index: 999;
+}
+
+.navbar img.logo {
+    width: 98px;
+    height: auto;
+}
+
+.navbar nav a {
+    margin-left: 15px;
+    text-decoration: none;
+    font-weight: 600;
+    color: #2c3e50;
+    padding: 6px 10px;
+    border-radius: 6px;
+}
+
+.navbar nav a:hover,
+.navbar nav a.active {
+    color: #fff;
+    background: #4cd37a;
+}
+
+/* === SECCIÓN DE CONTACTO === */
+.contacto {
+    margin: 120px auto 40px;
+    padding: 30px;
+    max-width: 600px;
+    background: #ffffff;
+    border-radius: 20px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.08);
+    text-align: center;
+}
+
+.contacto h2 {
+    font-size: 24px;
+    color: #2d9c72;
+    margin-bottom: 10px;
+}
+
+.contacto p {
+    color: #555;
+    font-size: 15px;
+    margin-bottom: 25px;
+}
+
+/* === FORMULARIO === */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+form input,
+form textarea {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: 1px solid #b6d8ff;
+    font-size: 15px;
+}
+
+form textarea {
+    resize: none;
+}
+
+form button {
+    padding: 12px;
+    background: #4cd37a;
+    border: none;
+    border-radius: 12px;
+    color: white;
+    font-weight: 700;
+    cursor: pointer;
+    transition: 0.25s ease;
+}
+
+form button:hover {
+    background: #3ca56e;
+    transform: scale(1.03);
+}
+
+/* === INFORMACIÓN DE CONTACTO === */
+.info {
+    margin-top: 25px;
+    background: #eef9ff;
+    padding: 18px;
+    border-radius: 14px;
+    font-size: 15px;
+    text-align: left;
+}
+
+.info p {
+    margin: 8px 0;
+}
+
+/* === FOOTER === */
+footer {
+    text-align: center;
+    padding: 20px;
+    margin-top: 40px;
+    font-size: 14px;
+    color: #555;
+}
